@@ -20,7 +20,7 @@
 %define lib32name7 %mklib32name %{name} 7
 %define lib32hist7 %mklib32name history 7
 %define dev32name %mklib32name %{name} -d
-%define patchlevel 10
+%define patchlevel 6
 %define pre %{nil}
 
 %global optflags %{optflags} -Oz
@@ -32,9 +32,15 @@ Version:	8.3
 Release:	0.%{pre}.1
 Source0:	ftp://ftp.cwru.edu/pub/bash/%{name}-%{version}-%{pre}.tar.gz
 %else
-Release:	1
+Release:	2
 Source0:	ftp://ftp.gnu.org/gnu/readline/%{name}-%{version}.tar.gz
 %endif
+Patch1:		readline83-001
+Patch2:		readline83-002
+Patch3:		readline83-003
+Patch4:		readline83-004
+Patch5:		readline83-005
+Patch6:		readline83-006
 License:	GPLv2+
 Group:		System/Libraries
 Url:		https://tiswww.case.edu/php/chet/readline/rltop.html
