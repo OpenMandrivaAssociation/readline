@@ -196,7 +196,7 @@ export CONFIGURE_TOP="$(pwd)"
 %if %{with compat32}
 mkdir build32
 cd build32
-# %configure32 is documented to force gcc because clang -m32 does not link.
+# 32-bit configure must use gcc. Clang cannot link the 32-bit library in this chroot.
 CC=gcc CXX=g++ %configure32 \
     --enable-static=no \
     --with-curses \
