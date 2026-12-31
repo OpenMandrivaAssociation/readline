@@ -196,7 +196,8 @@ export CONFIGURE_TOP="$(pwd)"
 %if %{with compat32}
 mkdir build32
 cd build32
-%configure32 \
+# %configure32 is documented to force gcc because clang -m32 does not link.
+CC=gcc CXX=g++ %configure32 \
     --enable-static=no \
     --with-curses \
     --enable-multibyte
@@ -212,7 +213,7 @@ cd build
 
 %build
 %if %{with compat32}
-%make_build -C build32
+CC=gcc CXX=g++ %make_build -C build32
 %endif
 %make_build -C build
 
